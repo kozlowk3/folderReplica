@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\FolderReplicator.Console\FolderReplicator.Console.csproj" />
+    <ProjectReference Include="..\..\src\FolderReplicator.Components\FolderReplicator.Components.csproj" />
   </ItemGroup>
 
 </Project>
