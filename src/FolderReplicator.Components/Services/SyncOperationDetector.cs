@@ -7,7 +7,7 @@ using FolderReplicator.Components.Abstractions;
 
 namespace FolderReplicator.Components.Services
 {
-    public class SyncOperationDetector
+    public class SyncOperationDetector : ISyncOperationDetector
     {
         private readonly IHashCalculator _hashCalculator;
 

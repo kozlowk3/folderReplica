@@ -82,7 +82,7 @@ public class SyncOperationDetectorTests
         var replicaDir = Path.Combine("root", "replica");
 
         var relativePath = Path.Combine("sub", "a.txt");
-        var replicaFile = Path.Combine(replicaDir, rel);
+        var replicaFile = Path.Combine(replicaDir, relativePath);
 
         // Act
         var results = _detector
