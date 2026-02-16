@@ -16,7 +16,7 @@ namespace FolderReplicator.Components.Services
             _hashCalculator = hashCalculator ?? throw new ArgumentNullException(nameof(hashCalculator));
         }
 
-        public IEnumerable<SyncOperation> DetectOperations(
+        public virtual IEnumerable<SyncOperation> DetectOperations(
             string sourceDir,
             string replicaDir,
             IEnumerable<string> sourceFiles,

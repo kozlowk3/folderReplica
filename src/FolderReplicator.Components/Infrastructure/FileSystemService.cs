@@ -7,7 +7,7 @@ namespace FolderReplicator.Components.Infrastructure
 {
     public class FileSystemService : IFileSystemService
     {
-        public IEnumerable<string> GetFiles(string path)
+        public IEnumerable<string> GetFiles(string path, string searchPattern = "*", SearchOption searchOption = SearchOption.AllDirectories)
         {
             if (string.IsNullOrWhiteSpace(path))
                 throw new ArgumentException("Value cannot be null or whitespace.", nameof(path));
@@ -15,17 +15,17 @@ namespace FolderReplicator.Components.Infrastructure
             if (!Directory.Exists(path))
                 return Array.Empty<string>();
 
-            return Directory.GetFiles(path);
+            return Directory.GetFiles(path, searchPattern, searchOption);
         }
 
-        public void CopyFile(string source, string destination)
+        public void CopyFile(string source, string destination, bool overwrite = true)
         {
             if (string.IsNullOrWhiteSpace(source))
                 throw new ArgumentException("Value cannot be null or whitespace.", nameof(source));
             if (string.IsNullOrWhiteSpace(destination))
                 throw new ArgumentException("Value cannot be null or whitespace.", nameof(destination));
 
-            File.Copy(source, destination, overwrite: true);
+            File.Copy(source, destination, overwrite: overwrite);
         }
 
         public void DeleteFile(string path)

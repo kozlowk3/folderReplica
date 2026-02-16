@@ -84,11 +84,10 @@ public class FolderSynchronizerTests
             .Setup(f => f.CopyFile(sourceFile, replicaFile, true));
 
         // Act
-        FluentActions.Invoking(() => _synchronizer.Synchronize(sourceDir, replicaDir))
-            .Should().Throw<NotImplementedException>();
+        _synchronizer.Synchronize(sourceDir, replicaDir);
 
-        // Assert - po implementacji zamiast Throw będzie:
-        // _fileSystemServiceMock.Verify(f => f.CopyFile(sourceFile, replicaFile, true), Times.Once);
+        // Assert
+        _fileSystemServiceMock.Verify(f => f.CopyFile(sourceFile, replicaFile, true), Times.Once);
     }
 
     [Test]
@@ -118,8 +117,10 @@ public class FolderSynchronizerTests
             .Setup(f => f.DeleteFile(replicaFile));
 
         // Act
-        FluentActions.Invoking(() => _synchronizer.Synchronize(sourceDir, replicaDir))
-            .Should().Throw<NotImplementedException>();
+        _synchronizer.Synchronize(sourceDir, replicaDir);
+
+        // Assert
+        _fileSystemServiceMock.Verify(f => f.DeleteFile(replicaFile), Times.Once);
     }
 
     [Test]
@@ -150,8 +151,10 @@ public class FolderSynchronizerTests
             .Setup(f => f.CopyFile(sourceFile, replicaFile, true));
 
         // Act
-        FluentActions.Invoking(() => _synchronizer.Synchronize(sourceDir, replicaDir))
-            .Should().Throw<NotImplementedException>();
+        _synchronizer.Synchronize(sourceDir, replicaDir);
+
+        // Assert
+        _fileSystemServiceMock.Verify(f => f.CopyFile(sourceFile, replicaFile, true), Times.Once);
     }
 
     [Test]
@@ -202,7 +205,11 @@ public class FolderSynchronizerTests
             .Setup(f => f.DeleteFile(replicaFile3));
 
         // Act
-        FluentActions.Invoking(() => _synchronizer.Synchronize(sourceDir, replicaDir))
-            .Should().Throw<NotImplementedException>();
+        _synchronizer.Synchronize(sourceDir, replicaDir);
+
+        // Assert
+        _fileSystemServiceMock.Verify(f => f.CopyFile(sourceFile1, replicaFile1, true), Times.Once);
+        _fileSystemServiceMock.Verify(f => f.CopyFile(sourceFile2, replicaFile2, true), Times.Once);
+        _fileSystemServiceMock.Verify(f => f.DeleteFile(replicaFile3), Times.Once);
     }
 }
