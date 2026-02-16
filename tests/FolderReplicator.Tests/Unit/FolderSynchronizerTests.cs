@@ -24,7 +24,6 @@ public class FolderSynchronizerTests
     {
         _fileSystemServiceMock = new Mock<IFileSystemService>(MockBehavior.Strict);
         
-        // SyncOperationDetector nie jest interfejsem, więc mockujemy go jako klasę
         var hashCalcMock = new Mock<IHashCalculator>();
         _detectorMock = new Mock<SyncOperationDetector>(hashCalcMock.Object) { CallBase = false };
         _detectorMock.Setup(d => d.DetectOperations(
@@ -34,7 +33,6 @@ public class FolderSynchronizerTests
             It.IsAny<IEnumerable<string>>()))
             .Returns(new List<SyncOperation>());
 
-        // Logger nie musi być strict - to tylko side effect
         _logger = Mock.Of<ILogger<FolderSynchronizer>>();
 
         _synchronizer = new FolderSynchronizer(_fileSystemServiceMock.Object, _detectorMock.Object, _logger);
