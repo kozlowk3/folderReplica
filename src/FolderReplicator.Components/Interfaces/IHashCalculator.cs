@@ -1,7 +1,6 @@
-namespace FolderReplicator.Components.Abstractions
+namespace FolderReplicator.Components.Abstractions;
+
+public interface IHashCalculator
 {
-    public interface IHashCalculator
-    {
-        string CalculateHash(string filePath);
-    }
+    string CalculateHash(string filePath);
 }

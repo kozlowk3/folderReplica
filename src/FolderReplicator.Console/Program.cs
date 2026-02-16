@@ -11,25 +11,10 @@ internal class Program
 {
     static async Task<int> Main(string[] args)
     {
-        var sourceOption = new Option<string>(
-            name: "--source",
-            description: "Path to the source folder to replicate from")
-        { IsRequired = true };
-
-        var replicaOption = new Option<string>(
-            name: "--replica",
-            description: "Path to the replica folder (will be synchronized)")
-        { IsRequired = true };
-
-        var intervalOption = new Option<int>(
-            name: "--interval",
-            description: "Synchronization interval in seconds (default: 60)",
-            getDefaultValue: () => 60);
-
-        var logOption = new Option<string>(
-            name: "--log",
-            description: "Path to the log file")
-        { IsRequired = true };
+        var sourceOption = new Option<string>("--source") { Required = true };
+        var replicaOption = new Option<string>("--replica") { Required = true };
+        var intervalOption = new Option<int>("--interval");
+        var logOption = new Option<string>("--log") { Required = true };
 
         var rootCommand = new RootCommand("One-way folder synchronization tool")
         {
@@ -39,8 +24,16 @@ internal class Program
             logOption
         };
 
-        rootCommand.SetHandler(async (source, replica, interval, logPath) =>
+        rootCommand.SetAction(async (parseResult, token) =>
         {
+            var source = parseResult.GetRequiredValue(sourceOption);
+            var replica = parseResult.GetRequiredValue(replicaOption);
+            var interval = parseResult.GetValue(intervalOption);
+            var logPath = parseResult.GetRequiredValue(logOption);
+
+            if (interval <= 0)
+                interval = 60;
+
             if (!Directory.Exists(source))
             {
                 Console.Error.WriteLine($"Error: Source directory does not exist: {source}");
@@ -75,7 +68,7 @@ internal class Program
                     detector, 
                     loggerFactory.CreateLogger<FolderSynchronizer>());
 
-                using var cts = new CancellationTokenSource();
+                using var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
                 Console.CancelKeyPress += (_, e) =>
                 {
                     Log.Information("Shutdown signal received. Stopping synchronization...");
@@ -107,8 +100,9 @@ internal class Program
             {
                 await Log.CloseAndFlushAsync();
             }
-        }, sourceOption, replicaOption, intervalOption, logOption);
+        });
 
-        return await rootCommand.InvokeAsync(args);
+        var parseResult = rootCommand.Parse(args);
+        return await parseResult.InvokeAsync();
     }
 }

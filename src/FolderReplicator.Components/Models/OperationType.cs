@@ -1,9 +1,8 @@
-namespace FolderReplicator.Components.Models
+namespace FolderReplicator.Components.Models;
+
+public enum OperationType
 {
-    public enum OperationType
-    {
-        Create,
-        Update,
-        Delete
-    }
+    Create,
+    Update,
+    Delete
 }

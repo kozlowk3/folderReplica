@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using FluentAssertions;
-using Moq;
-using NUnit.Framework;
 using FolderReplicator.Components.Abstractions;
 using FolderReplicator.Components.Models;
 using FolderReplicator.Components.Services;
